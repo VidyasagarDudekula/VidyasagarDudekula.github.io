@@ -237,7 +237,7 @@ const places = [...document.querySelectorAll('[data-shot]')], cover = [...docume
 const mouse = { x: 0, y: 0, inside: false, sx: 0, sy: 0 }, hit = [0, 0, 0, 0];
 let focus = 0, place = null, word = -1, width = 0, height = 0, scale = 1, slow = 0, last = 0, clock = 0, drawn = 0, order = null;
 function scrolled() {
-  const d = dive.getBoundingClientRect(), H1 = innerHeight; DIVE.k = Math.min(1, Math.max(0, -d.top / (d.height - H1))); DIVE.goal = Math.min(1, Math.max(0, (H1 * .92 - d.top) / (H1 * .92)), Math.max(0, (d.bottom - H1 * .35) / (H1 * .65)));
+  const d = dive.getBoundingClientRect(), H1 = innerHeight; DIVE.k = Math.min(1, Math.max(0, -d.top / (d.height - H1) / .87)); DIVE.goal = Math.min(1, Math.max(0, (H1 * .92 - d.top) / (H1 * .92)), Math.max(0, (d.bottom - H1 * .35) / (H1 * .65)));
   if (d.bottom > H1) return 0;
   const y = scrollY + innerHeight / 2, c = places.map(e => { const r = e.getBoundingClientRect(); return r.top + scrollY + Math.min(r.height, innerHeight) / 2; });
   c[0] = Math.max(c[0], d.bottom + scrollY - H1 / 2); if (y <= c[0]) return 0; for (let i = 0; i + 1 < c.length; i++) if (y < c[i + 1]) return i + (y - c[i]) / (c[i + 1] - c[i]); return c.length - 1;
@@ -353,7 +353,7 @@ function clocked(m) {                                               // real time
 }
 function wake() {
   if (brain) return;
-  try { brain = self.BRAIN ? new Worker(URL.createObjectURL(new Blob([self.BRAIN], { type: 'text/javascript' }))) : new Worker('brain.js?v=88f6ed73'); } catch { return; }
+  try { brain = self.BRAIN ? new Worker(URL.createObjectURL(new Blob([self.BRAIN], { type: 'text/javascript' }))) : new Worker('brain.js?v=149b0b0f'); } catch { return; }
   brain.onmessage = ({ data: m }) => {
     if (m.failed) { $('form').hidden = true; return; }
     if (m.ready) { ready = true; order = m.order; document.documentElement.classList.add('ready'); if (waiting) { const w = waiting; waiting = null; start(...w); } else { silent = -1; brain.postMessage({ prompt: DEMO[0], run: -1 }); } return; }
@@ -361,7 +361,7 @@ function wake() {
     if (m.run === run.id) { if (m.prompt) clocked(m); take(m); }
   };
   const packed = self.MODEL && Uint8Array.from(atob(self.MODEL), c => c.charCodeAt(0)).buffer;
-  brain.postMessage({ model: packed || new URL('model.bin?v=88f6ed73', location.href).href });
+  brain.postMessage({ model: packed || new URL('model.bin?v=149b0b0f', location.href).href });
 }
 let asked = '';
 $('form').addEventListener('submit', e => {
@@ -382,7 +382,7 @@ if (frozen !== null) for (const k of ['pointermove', 'scroll']) addEventListener
 
 // The opening is a recording of the same model with the same words, so nobody waits for 7 MB.
 await document.fonts.load('560 34px "Mona Sans"').catch(() => {});
-const packed = self.FIRST ? Uint8Array.from(atob(self.FIRST), c => c.charCodeAt(0)) : await (await fetch('first.bin?v=88f6ed73')).arrayBuffer();
+const packed = self.FIRST ? Uint8Array.from(atob(self.FIRST), c => c.charCodeAt(0)) : await (await fetch('first.bin?v=149b0b0f')).arrayBuffer();
 const raw = await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 begin(DEMO[0]); { const size = new Uint32Array(raw, 0, 1)[0], head = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, size))); let at = 4 + size;
   order = head.order; for (const m of head.steps) { m.cells = new Int8Array(raw, at, L * F); at += L * F; m.look = new Uint8Array(raw, at, L * H * (m.n + 1)); at += m.look.length; take(m); } }
