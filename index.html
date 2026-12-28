@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidya Sagar Dudekula, AI performance</title>
+<meta name="description" content="Vidya Sagar Dudekula works on AI performance: platform architect intern at Intel, vLLM contributor, maker of Noona and BotBunk. Looking for full-time work from June 2027.">
+<meta name="theme-color" content="#0c0808">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vidya Sagar Dudekula, AI performance">
+<meta property="og:description" content="A language model runs live in this page, and you can go inside. I'm looking for full-time work on AI performance.">
+<meta property="og:image" content="https://vidyasagardudekula.github.io/og.jpg">
+<meta property="og:url" content="https://vidyasagardudekula.github.io/">
+<meta property="og:image:alt" content="A small language model at work, drawn as a circuit board.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vidyasagardudekula.github.io/">
+<link rel="icon" href="icon.svg?v=88f6ed73" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=88f6ed73">
+<link rel="preload" href="first.bin?v=88f6ed73" as="fetch" crossorigin>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="tip" aria-hidden="true"></div>
+
+<header>
+  <a href="#top">Vidya Sagar Dudekula</a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#inside">Inside</a>
+    <a href="#work">Work</a>
+    <a href="#fixes">Fixes</a>
+    <a href="#noona">Noona</a>
+    <a href="#botbunk">BotBunk</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/VidyasagarDudekula">GitHub</a>
+    <a href="https://www.linkedin.com/in/dvs-2000/">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+  <section class="first" id="top" data-shot="first">
+    <h1>Between your words and the next one, all of this happens.</h1>
+    <p class="who quiet">I'm Vidya Sagar, and I work on where that time goes: at Intel as a platform architect intern, and in vLLM as a contributor. I'm looking for full-time work on AI performance from June 2027. <a href="mailto:dvsagar2000@gmail.com">Write to me</a></p>
+    <form id="form" class="quiet">
+      <label for="ask">Start a story. A language model in this page goes on.</label>
+      <div><input id="ask" value="Once upon a time, a small robot" maxlength="90" autocomplete="off" spellcheck="false" enterkeyhint="go"><button>Go</button></div>
+    </form>
+    <p id="story"></p>
+    <div id="time" class="quiet">
+      <p>First new word in <b id="ms"></b> on your device</p>
+      <div class="bar" aria-hidden="true"><i id="b-look"></i><i id="b-fire"></i><i id="b-choose"></i></div>
+      <p class="parts"><span>attention <b id="t-look"></b></span> <span>neurons <b id="t-fire"></b></span> <span>choosing the word <b id="t-choose"></b></span></p>
+      <p id="cost"></p>
+      <p class="slower"><button type="button" id="nocache" aria-pressed="false">Turn the KV cache off</button></p>
+    </div>
+    <p class="what" id="what">A chip is 768 neurons working on one word. A trace is that word looking back at another. On the right: what the model would say if it stopped at that layer.</p>
+  </section>
+
+  <section class="dive" id="inside">
+    <div>
+      <p id="in-layer">Scroll to go in</p>
+      <h2>Inside, with the word “<span id="in-word">robot</span>”</h2>
+      <p id="in-say">It is about to pass through six layers of neurons.</p>
+      <p id="in-guess"></p>
+      <p id="in-sure"></p>
+    </div>
+  </section>
+
+  <section id="work" data-shot="skim">
+    <div class="quiet">
+      <h2>Where I've worked</h2>
+      <ul>
+        <li><h3>Intel</h3><p><span>Platform Architect Graduate Intern, 2026 to now</span></p><p>I measure where a server spends its time between a request and its reply, down to the nanosecond.</p></li>
+        <li><h3>Newsweek</h3><p><span>Data Scientist, 2024 to 2025</span></p><p>I built the retrieval and ranking behind the AI search, and led a team of three engineers.</p></li>
+        <li><h3>Alphastream.ai</h3><p><span>Machine Learning Engineer, 2022 to 2024</span></p><p>I wrote GPU kernels for a Llama 3 serving engine. Attention ran twice as fast as in eager PyTorch.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fixes" data-shot="low">
+    <div class="quiet">
+      <h2>Fixed in the open</h2>
+      <ul>
+        <li><h3><a href="https://github.com/flashinfer-ai/flashinfer/issues/7030">One line, 17 minutes</a></h3><p>vLLM took 17 min 39 s to start on a DGX Spark, because one kernel was compiled again for every batch size. With one line changed, it took 53 s. I reported it with the tested fix; another contributor has since merged the same change into FlashInfer.</p></li>
+        <li><h3><a href="https://github.com/vllm-project/vllm/pull/62265">A start command that starts</a></h3><p>The documented command for a new attention backend crashed. Fixed, with a test, in vLLM 0.34.</p></li>
+        <li><h3><a href="https://github.com/vllm-project/vllm/pull/63012">A crash that became a clear answer</a></h3><p>Some models loaded fully, then failed at the first step. Since 0.34, vLLM says so before it loads them.</p></li>
+        <li><h3><a href="https://github.com/vllm-project/vllm/pull/62376">Room for hybrid models</a></h3><p>A pull request that lets models such as Qwen3.5 use the same backend. Two users have confirmed it on 35B models.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="noona" id="noona" data-cover>
+    <div class="wide">
+      <div class="say">
+        <h2>Noona <span lang="ko">누나</span></h2>
+        <p class="lead">One GPU, many jobs. She makes everyone wait their turn.</p>
+        <p>In Korean, a man calls his older sister <i>noona</i>. This one is a job queue for a single graphics card: each program says how much memory it needs, and starts when there is room.</p>
+        <div class="switch" role="group" aria-label="Who runs the card"><button type="button" id="without" aria-pressed="true">Without her</button><button type="button" id="with" aria-pressed="false">With Noona</button></div>
+        <div class="give"><span>Send a job</span><button type="button" data-gb="2">2 GB</button><button type="button" data-gb="5">5 GB</button><button type="button" data-gb="9">9 GB</button><button type="button" id="ten">ten at once</button></div>
+        <p class="get"><a class="button" href="https://github.com/VidyasagarDudekula/noona">See it on GitHub</a></p>
+        <p class="fine">Free and open source. For one Linux machine with one NVIDIA card.</p>
+      </div>
+      <div class="play">
+        <div id="yard" aria-hidden="true"><div id="card"><i>12 GB</i></div>
+          <p id="waiting"></p>
+          <div id="her"><img class="stop" src="noona-stop.webp?v=88f6ed73" alt="" loading="lazy"><img class="wave" src="noona-come.webp?v=88f6ed73" alt="" loading="lazy"><svg viewBox="0 0 760 1240" id="face"></svg></div>
+          </div>
+        <p id="score"></p>
+      </div>
+    </div>
+    <div class="asks">
+      <h3>She also answers, by running it, never by guessing</h3>
+      <dl>
+        <div><dt>Is B really faster than A?</dt><dd>She runs both in pairs, and a coin decides who goes first. A planted difference of 10 % came out as 10.0 %.</dd></div>
+        <div><dt>Why is my training slow?</dt><dd>In a test with slow loading, the card was busy 18 % of the time, waiting for pictures. With the loading repaired, 91 %: 799 pictures a second, not 149.</dd></div>
+        <div><dt>What did the card do all day?</dt><dd>In fifteen real minutes it stood idle for eleven while jobs waited. A model server held the memory and did nothing.</dd></div>
+        <div><dt>Which sentence caused that wrong answer?</dt><dd>She leaves out parts of the question, up to 160 times, and names the one that repairs the answer when it is gone. In the test: an old note with a wrong price.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bunk" id="botbunk" data-cover>
+    <div class="home"><div id="house"></div><p id="room"></p></div>
+    <div class="top">
+        <h2>BotBunk</h2>
+        <p class="lead">A bunkhouse for coding agents.</p>
+        <p>A Mac app that puts Claude, Codex and Gemini to work on your own server. One writes, another reviews, each task in its own closed room, and you see who needs you.</p>
+        <p class="get"><a class="button" href="https://github.com/botbunk/botbunk/releases/latest/download/BotBunk.zip">Download for Mac</a> <a href="https://github.com/BotBunk/botbunk">See it on GitHub</a></p>
+        <p class="fine">Free. For Macs with Apple silicon and a Linux server of your own.</p>
+    </div>
+  </section>
+
+  <section class="end" id="contact" data-shot="end">
+    <div class="quiet">
+      <h2>Ask me something this little model can't answer.</h2>
+      <p>I finish my master's in computer science at Arizona State in June 2027, and I'm looking for full-time work on AI performance.</p>
+      <a href="mailto:dvsagar2000@gmail.com">dvsagar2000@gmail.com</a>
+      <p class="links"><a href="https://github.com/VidyasagarDudekula">GitHub</a> <a href="https://www.linkedin.com/in/dvs-2000/">LinkedIn</a></p>
+      <p class="fine">The model at the top is <a href="https://huggingface.co/karpathy/tinyllamas">stories15M</a> by Andrej Karpathy, trained on children's stories. I cut it down to 8 million weights, and wrote the code that runs and draws it here.</p>
+    </div>
+  </section>
+</main>
+
+<script src="net.js?v=88f6ed73"></script>
+<script src="play.js?v=88f6ed73"></script>
+</body>
+</html>
